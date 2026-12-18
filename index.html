@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vision- 2030</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>body{font-family:'Hind Siliguri',sans-serif;background:#f2f5f3} .active{color:#065f46;background:#d1fae5}</style>
+</head>
+<body class="text-slate-800 pb-24">
+  <header class="sticky top-0 z-10 bg-gradient-to-r from-emerald-800 to-teal-800 text-white shadow">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-4"><h1 class="text-xl font-bold">Vision- 2030</h1><span class="rounded-full bg-white/15 px-3 py-1 text-xs">ডেমো</span></div>
+  </header>
+  <main class="mx-auto max-w-3xl space-y-4 px-4 pt-4">
+    <aside class="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"><strong>শুধু প্রিভিউ:</strong> এই GitHub Pages সংস্করণে Firebase সংযুক্ত নেই। সব তথ্য সাময়িক; বাস্তব সদস্য, পাসওয়ার্ড বা আর্থিক তথ্য দেবেন না।</aside>
+    <section id="dashboard" class="space-y-4">
+      <div class="rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-800 p-5 text-white shadow-lg"><p class="text-sm text-emerald-100">Vision-2030 সদস্য সমিতি</p><h2 class="mt-1 text-2xl font-bold">মাসিক হিসাব</h2><p class="mt-2 text-sm">প্রতি শেয়ারে মাসিক কিস্তি: ৩,৫০০ ৳</p></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><p class="text-xs text-slate-500">মোট মূল জমা</p><p id="totalPaid" class="mt-1 text-xl font-bold text-emerald-700">০ ৳</p></div>
+        <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><p class="text-xs text-slate-500">মোট জরিমানা</p><p id="totalFine" class="mt-1 text-xl font-bold text-amber-600">০ ৳</p></div>
+        <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><p class="text-xs text-slate-500">নমুনা মাসিক লক্ষ্য</p><p class="mt-1 text-xl font-bold">৭,০০০ ৳</p><p class="text-[11px] text-slate-400">২ শেয়ার × ৩,৫০০৳</p></div>
+        <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><p class="text-xs text-slate-500">সদস্য</p><p id="memberCount" class="mt-1 text-xl font-bold text-teal-700">০ জন</p></div>
+      </div>
+      <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><h3 class="font-bold">কিস্তি ও জরিমানার নিয়ম</h3><p class="mt-2 text-xs leading-6 text-slate-600">শুরু জানুয়ারি ২০২৭। প্রতি মাসের ১–১০ তারিখের মধ্যে কিস্তি জমা দিন। বিলম্ব হলে প্রতি শেয়ারে প্রতি বকেয়া মাসের জন্য ১০০৳ জরিমানা যোগ হবে।</p></div>
+    </section>
+    <section id="payments" class="hidden space-y-4">
+      <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm"><h2 class="mb-4 text-lg font-bold">কিস্তি জমা এন্ট্রি</h2><form id="paymentForm" class="space-y-3">
+        <label class="block text-xs font-semibold">সদস্যের নাম<input id="memberName" required class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm" placeholder="নাম লিখুন"></label>
+        <div class="grid grid-cols-2 gap-3"><label class="block text-xs font-semibold">শেয়ার সংখ্যা<select id="shares" class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm"><option value="1">১ শেয়ার</option><option value="2">২ শেয়ার</option><option value="3">৩ শেয়ার</option><option value="4">৪ শেয়ার</option></select></label><label class="block text-xs font-semibold">কিস্তির মাস<input id="month" type="month" required class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm"></label></div>
+        <label class="block text-xs font-semibold">জমার তারিখ<input id="payDate" type="date" required class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm"></label>
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm"><div class="flex justify-between"><span>মূল কিস্তি</span><strong id="baseAmount">৩,৫০০ ৳</strong></div><div class="mt-1 flex justify-between"><span>জরিমানা</span><strong id="fineAmount">০ ৳</strong></div><div class="mt-2 flex justify-between border-t border-emerald-200 pt-2 font-bold"><span>সর্বমোট</span><strong id="grandTotal">৩,৫০০ ৳</strong></div></div>
+        <button class="w-full rounded-xl bg-emerald-700 py-3 font-bold text-white">ডেমো এন্ট্রি যোগ করুন</button>
+      </form></div>
+    </section>
+    <section id="history" class="hidden space-y-4"><div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><h2 class="mb-3 text-lg font-bold">সদস্য ও লেনদেন</h2><div id="historyList" class="space-y-2 text-sm text-slate-500">এখনও কোনো ডেমো এন্ট্রি নেই।</div></div></section>
+    <section id="fineCalc" class="hidden"><div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"><h2 class="mb-3 text-lg font-bold">জরিমানা ক্যালকুলেটর</h2><div class="grid grid-cols-2 gap-3"><label class="text-xs font-semibold">শেয়ার<select id="calcShares" class="mt-1 w-full rounded-xl border p-2"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><label class="text-xs font-semibold">বিলম্বিত মাস<input id="lateMonths" type="number" min="0" value="3" class="mt-1 w-full rounded-xl border p-2"></label></div><p class="mt-3 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-800">মোট জরিমানা: <span id="calcResult">৯০০ ৳</span></p></div></section>
+  </main>
+  <nav class="fixed bottom-0 left-0 right-0 grid grid-cols-4 border-t bg-white p-2 text-center shadow"><button data-view="dashboard" class="nav active rounded-xl py-2 text-xs font-bold">ড্যাশবোর্ড</button><button data-view="payments" class="nav rounded-xl py-2 text-xs font-bold text-slate-500">জমা দিন</button><button data-view="fineCalc" class="nav rounded-xl py-2 text-xs font-bold text-slate-500">জরিমানা</button><button data-view="history" class="nav rounded-xl py-2 text-xs font-bold text-slate-500">ইতিহাস</button></nav>
+  <script>
+    const records=[];const money=n=>`${Number(n).toLocaleString('bn-BD')} ৳`;
+    function calc(){const s=Number(document.querySelector('#shares').value), month=document.querySelector('#month').value, date=document.querySelector('#payDate').value;let late=0;if(month&&date){const [y,m]=month.split('-').map(Number),d=new Date(date+'T12:00:00');if(d>new Date(y,m-1,10,23,59,59)){late=Math.max(1,(d.getFullYear()-y)*12+d.getMonth()-(m-1));}}const base=s*3500,fine=late*s*100;document.querySelector('#baseAmount').textContent=money(base);document.querySelector('#fineAmount').textContent=money(fine);document.querySelector('#grandTotal').textContent=money(base+fine);return{base,fine,late,s};}
+    function render(){document.querySelector('#totalPaid').textContent=money(records.reduce((a,r)=>a+r.base,0));document.querySelector('#totalFine').textContent=money(records.reduce((a,r)=>a+r.fine,0));document.querySelector('#memberCount').textContent=`${new Set(records.map(r=>r.name)).size.toLocaleString('bn-BD')} জন`;const list=document.querySelector('#historyList');if(!records.length){list.textContent='এখনও কোনো ডেমো এন্ট্রি নেই।';return;}list.replaceChildren(...records.slice().reverse().map(r=>{const el=document.createElement('article');el.className='rounded-xl border bg-slate-50 p-3';const title=document.createElement('strong');title.textContent=`${r.name} — ${r.month}`;const details=document.createElement('p');details.className='mt-1 text-xs text-slate-600';details.textContent=`${r.s.toLocaleString('bn-BD')} শেয়ার • মূল ${money(r.base)} • জরিমানা ${money(r.fine)}`;el.append(title,details);return el;}));}
+    document.querySelectorAll('.nav').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==btn.dataset.view));document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b===btn);b.classList.toggle('text-slate-500',b!==btn);});}));
+    ['#shares','#month','#payDate'].forEach(sel=>document.querySelector(sel).addEventListener('input',calc));document.querySelector('#paymentForm').addEventListener('submit',e=>{e.preventDefault();const c=calc();records.push({name:document.querySelector('#memberName').value.trim(),month:document.querySelector('#month').value,...c});render();e.target.reset();document.querySelector('#month').value='2027-01';document.querySelector('#payDate').value=new Date().toISOString().slice(0,10);calc();document.querySelector('[data-view="history"]').click();});
+    function calcFine(){document.querySelector('#calcResult').textContent=money(Number(document.querySelector('#calcShares').value)*Number(document.querySelector('#lateMonths').value||0)*100);}document.querySelector('#calcShares').addEventListener('input',calcFine);document.querySelector('#lateMonths').addEventListener('input',calcFine);
+    document.querySelector('#month').value='2027-01';document.querySelector('#payDate').value=new Date().toISOString().slice(0,10);calc();calcFine();
+  </script>
+</body>
+</html>
